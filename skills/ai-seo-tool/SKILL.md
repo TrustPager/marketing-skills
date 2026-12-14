@@ -1,6 +1,6 @@
 ---
 name: ai-seo-tool
-description: "When the user wants keyword research, backlinks, rank tracking or an SEO audit, or asks what a competitor ranks for, which keywords or links they are missing, why a page won't rank, or where they show on Google Maps: an Ahrefs or Semrush alternative, keyword gap, link gap, local rank grid, SEO through their AI assistant. Runs on TrustPager: site explorer, keyword research, a scored keyword gap shortlist, SERP checks with the link barrier, backlinks, link gap, AI mentions, a Google Maps grid, daily rank tracking, a weekly audit with page speed scores, and free wins from their own Google Search Console. By default ask for the website and 2 to 4 competitors, read the free Search Console wins, then run the keyword gap and give the shortlist. Say the cost before any paid run. For being named in AI answers, see ai-search. Needs the trustpager-setup skill first."
+description: "When the user wants keyword research, backlinks, rank tracking or an SEO audit, or asks what a competitor ranks for, which keywords or links they are missing, why a page won't rank, or where they show on Google Maps: an Ahrefs or Semrush alternative, keyword gap, link gap, local rank grid, SEO through their AI assistant. Runs on TrustPager: site explorer, keyword research, a scored keyword gap shortlist, SERP checks with the link barrier, backlinks, link gap, AI mentions, a Google Maps grid, daily rank tracking, a weekly audit with page speed scores, and free wins from their own Google Search Console. By default ask for the website, read the free Search Console wins, find who really holds page 1 for their main searches, then run the keyword gap against the strongest of those and give the shortlist. Say the cost before any paid run. For being named in AI answers, see ai-search. Needs the trustpager-setup skill first."
 argument-hint: "[your website and competitors, e.g. \"acme.com.au vs rival.com.au, other.com.au\" | a keyword to research]"
 ---
 
@@ -34,21 +34,27 @@ If the user has no website in TrustPager yet, they can add their existing one by
 
 ## Default run
 
-1. **Ask first:** their website, and 2 to 4 real business competitors (not giant general sites). The country they
-   sell in (Australia by default) and, for a local business, the town.
-2. **Save the settings** so every later run and repeat check uses them: `update_website_seo_settings` with
-   `competitors`, `brand_terms` (their business names and nicknames) and `location`. Free.
-3. **Free wins first:** `get_website_seo_insights`. If Search Console is not linked, say it is free data they
+1. **Ask first:** their website, the country they sell in (Australia by default) and, for a local business, the
+   town. Ask which competitors they know of, but do not run anything against them yet.
+2. **Free wins first:** `get_website_seo_insights`. If Search Console is not linked, say it is free data they
    should connect (`set_up_website_search_console`), and carry on.
-4. **Keyword Gap:** say the cost (the tool description gives the most it can cost), and on a yes run
+3. **Find who really wins the searches:** pick 5 to 8 searches their customers type (mix the ones Search Console
+   shows with what they sell). Say the cost, then run `seo_serp_snapshot` on each and count which domains hold
+   page 1. Leave out giant general sites, directories and forums. Check the top 3 or 4 with `seo_site_overview`
+   for real traffic. The competitors for SEO are the businesses that rank, not the ones that sell the same
+   thing: a look-alike that ranks for nothing gives an empty gap. Tell the user who ranks, including any they
+   had not named.
+4. **Save the settings** so every later run and repeat check uses them: `update_website_seo_settings` with those
+   `competitors`, `brand_terms` (their business names and nicknames) and `location`. Free.
+5. **Keyword Gap:** say the cost (the tool description gives the most it can cost), and on a yes run
    `seo_keyword_gap` with `competitors`, `website_id` and `about` (what they sell and to whom, in a sentence: it
-   decides which keywords fit).
-5. **Report:** the 5 keywords to go after first and why (searches, difficulty, fit, what page 1 needs), the 5
+   decides which keywords fit). Run it against the 2 strongest from step 3; fewer competitors cost less.
+6. **Report:** the 5 keywords to go after first and why (searches, difficulty, fit, what page 1 needs), the 5
    best Almost There searches, any Lost Clicks, and any Competing Pages to fix.
-6. **Offer, do not start:** saving the shortlist to a list (`create_seo_keyword_list` with `from_run_id`, free),
+7. **Offer, do not start:** saving the shortlist to a list (`create_seo_keyword_list` with `from_run_id`, free),
    tracking it (`seo_track_keywords`), the daily rank check and weekly audit (`update_website_seo_settings`
    switches), a link gap, and the Local Grid for a business with a Google Maps listing. Each repeat check costs
-   every time it runs: say so and get a yes.
+   every time it runs: say so and get a yes. A full site audit is a bigger spend: offer it, do not start with it.
 
 ## Tools
 
@@ -80,7 +86,10 @@ If the user has no website in TrustPager yet, they can add their existing one by
   a minute or two later. It is charged only when it is ready.
 - **Repeat checks are opt-in.** All three are off for a new website.
 - **Small first.** Track 10 to 20 keywords, not hundreds.
-- **Competitors are businesses.** Leave general sites out of the competitor list; they make the gap noise.
+- **Competitors are the businesses that rank.** Choose them from page 1 of the searches that matter, not from who
+  sells the same thing. Leave general sites, directories and forums out; they make the gap noise.
+- **Cheapest first.** Free data (Search Console, saved runs), then page 1 snapshots, then the deep paid checks
+  (keyword gap, link gap, audit) on the few that earn it.
 - **Say where a number comes from.** Search Console numbers are the site's real numbers; traffic for other
   domains is an estimate.
 

@@ -33,11 +33,14 @@ and where (`cold_leads_find_leads`).
 
 ## Default run
 
-1. **Ask first:** their website and, in a sentence, who their best customers are.
-2. **Build the profile:** `cold_leads_build_icp` with `website` (a small charge; refused below 20 credits). Read
+1. **Ask first:** their website and, in a sentence, who their best customers are. Then read any profile they
+   already have with `cold_leads_get_icp` (free).
+2. **Build the profile,** only when there is none: `cold_leads_build_icp` with `website` (a small charge; refused below 20 credits). Read
    it back with `cold_leads_get_icp` and check it with the user. Fix anything with `cold_leads_update_icp`
    (`icp` for industries, states, size and exclude words; `custom_signals` for up to 5 yes-or-no questions about a
-   lead's website, each with a weight). Leads are re-tiered when the profile changes.
+   lead's website, each with a weight). Leads are re-tiered when the profile changes, so never change a profile
+   that lists already being called depend on without the user's yes: show old against new and how many leads would
+   move tier first.
 3. **Say the cost, then check signals:** `cold_leads_check_signals` with a `list_id` and `tiers: ["A", "B"]`,
    or up to 50 `lead_ids`. It runs in the background inside `credit_limit`; follow it with
    `cold_leads_signals_status`. Leads checked in the last 7 days are skipped, and a paid step never runs twice
@@ -52,6 +55,7 @@ and where (`cold_leads_find_leads`).
 
 - **Money first.** Building the profile, checking signals and writing opening lines cost credits; tiering and
   reading are free. `cold_leads_today` with `lines: false` is free.
+- **Leave live lists alone.** Changing the profile re-sorts every list. Suggest changes; make them only on a yes.
 - **Drafts only.** Opening lines are suggestions for a call or an email the user writes. Nothing is sent.
 - **Australia first.** Industries and states are Australian; leads that are on the Do Not Call Register are
   handled by Cold Leads' own checks before any call.

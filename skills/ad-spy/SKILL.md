@@ -1,6 +1,6 @@
 ---
 name: ad-spy
-description: "When the user wants to track competitors' ads, or asks what ads a rival is running, which hooks and angles they test, or where their own messaging has gaps: competitor ad research, an ad swipe file, positioning gaps. Runs on TrustPager: it pulls a competitor's running Google, Facebook and Instagram ads, tags each ad's hook, angle and offer with TrustPager AI, and sets them against the problems your own customers describe, so you see what nobody in your market is saying yet. By default ask for 2 to 4 competitors and set them up through the TrustPager MCP. Needs the trustpager-setup skill first."
+description: "When the user wants to track competitors' ads, or asks what ads a rival is running, which hooks and angles they test, or where their own messaging has gaps: competitor ad research, an ad swipe file, positioning gaps. Runs on TrustPager: it pulls a competitor's running Google, Facebook and Instagram ads, tags each ad's hook, angle and offer with TrustPager AI, and sets them against the problems your own customers describe, so you see what nobody in your market is saying yet. By default ask which competitors they know, add the businesses that advertise hardest to the same customers, estimate how many ads each runs, and pull the ones that earn it through the TrustPager MCP. Needs the trustpager-setup skill first."
 argument-hint: "[competitor, competitor, ...]"
 ---
 
@@ -32,15 +32,18 @@ with `search_tools` for "competitor ads": you should see `pull_competitor_ads`.
 
 ## 1. Set it up
 
-Unless the user already gave them, ask for 2 to 4 competitors: their names, and their websites if they know them.
-Real local or category competitors, not giant brands.
+Ask which competitors the user knows of, and add 2 to 4 more candidates: the businesses that advertise hardest to
+the same customers, big category players included. Who spends on ads matters more here than who sells the same
+thing: a look-alike running two ads teaches little.
 
-For each one:
+For each candidate:
 
 1. `add_marketing_competitor` with `name`, `website` (needed for Google ads) and, when known, `facebook_page`
    (the page address or name; without it the Ad Library is searched by the business name).
-2. `pull_competitor_ads` with `estimate_only: true` and tell the user the most it could cost.
-3. On their yes, `pull_competitor_ads` for real. Google ads take about a minute, Facebook and Instagram ads a few
+2. `pull_competitor_ads` with `estimate_only: true`: it says how many ads they run and the most a pull could cost.
+   Tell the user both.
+3. On their yes, pull the ones that run the most ads, Google first (cheap), then Facebook and Instagram for the
+   few that earn it. Leave a competitor with only a handful of ads at the estimate. Google ads take about a minute, Facebook and Instagram ads a few
    minutes, then tagging runs.
 
 While it runs, `list_marketing_competitors` shows `looking_up` for each competitor still being read.
