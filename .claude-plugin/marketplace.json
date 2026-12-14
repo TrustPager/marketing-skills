@@ -1,0 +1,18 @@
+{
+  "name": "trustpager",
+  "owner": {
+    "name": "TrustPager",
+    "url": "https://trustpager.com"
+  },
+  "metadata": {
+    "description": "Marketing skills for Claude Code, Codex and AI agents: SEO, AI search, competitor ads, cold leads with buying signals and lead enrichment. Runs on TrustPager.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "marketing-skills",
+      "description": "Marketing skills that do the work, not only advise: SEO tool, AI search tracking, ad spy, cold leads with buying signals and enrichment tables. Runs on your TrustPager workspace through the TrustPager connector.",
+      "source": "./"
+    }
+  ]
+}
